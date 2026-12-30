@@ -920,7 +920,7 @@ document.addEventListener("visibilitychange", function(){
 });
 
 /* rendering */
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]; }); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ var a="&"; return {"&":a+"amp;","<":a+"lt;",">":a+"gt;",'"':a+"quot;","'":a+"#39;"}[c]; }); }
 function fmt(sec){
   sec = Math.max(0, Math.ceil(sec));
   var m = Math.floor(sec/60), s = sec%60;
@@ -964,13 +964,13 @@ function render(){
     if(imgk){
       html += '<div class="dgbox"><img class="dgimg" src="' + IMGDATA[imgk] + '" width="1024" height="576" decoding="async" alt="' + esc('Illustrazione: ' + ex.name + (TWOIMG[imgk] ? ', posizione iniziale e finale con freccia del movimento' : ', posizione con freccia che indica dove spingere o sentire l\'allungamento')) + '">';
       html += imgk === 'catcow'
-        ? '<div class="dglegend"><span>GATTO a sinistra &middot; MUCCA a destra</span><span><i class="ar"></i>direzione del movimento</span></div>'
+        ? '<div class="dglegend"><span>GATTO a sinistra · MUCCA a destra</span><span><i class="ar"></i>direzione del movimento</span></div>'
         : imgk === 'ytw'
-        ? '<div class="dglegend"><span>Y &middot; T &middot; W</span><span>pollici verso l\'alto, braccia appena sollevate</span></div>'
+        ? '<div class="dglegend"><span>Y · T · W</span><span>pollici verso l\'alto, braccia appena sollevate</span></div>'
         : imgk === 'downdog'
         ? '<div class="dglegend"><span><i class="ar"></i>spingi il bacino indietro e in alto</span></div>'
         : TWOIMG[imgk]
-        ? '<div class="dglegend"><span>INIZIO a sinistra &middot; FINE a destra</span><span><i class="ar"></i>direzione del movimento</span></div>'
+        ? '<div class="dglegend"><span>INIZIO a sinistra · FINE a destra</span><span><i class="ar"></i>direzione del movimento</span></div>'
         : '<div class="dglegend"><span><i class="ar"></i>' + (imgk === 'supine9090' ? 'respira lento, lombare a terra' : 'dove spingere o sentire l\'allungamento') + '</span></div>';
       html += '</div>';
     } else {
@@ -1206,7 +1206,7 @@ function renderHistory(){
     if(x.other) s += " · " + esc(x.other);
     return s;
   });
-  document.getElementById("hist").innerHTML = out.length ? "Ultime sedute " + current + ": " + out.join(" &nbsp;|&nbsp; ") : "";
+  document.getElementById("hist").innerHTML = out.length ? "Ultime sedute " + current + ": " + out.join("  |  ") : "";
 }
 function saved(){ document.getElementById("savedmsg").textContent = "Salvato sul dispositivo ✓"; }
 
